@@ -1,0 +1,1470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b12">
+<meta name="description" content="FORMA - Independent digital design studio.">
+<title>KHALID® — Digital Design Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0b12;
+  --panel: #12121c;
+  --text: #f3f0ed;
+  --muted: #96939e;
+  --purple: #a78bfa;
+  --lime: #d6ff70;
+  --line: rgba(255,255,255,.14);
+  --mono: "DM Mono", monospace;
+  --sans: "Manrope", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.site-header {
+  height: 86px;
+  padding: 0 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -.06em;
+  font-size: 17px;
+}
+
+.brand-mark {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #10100d;
+  font-size: 18px;
+}
+
+.reg {
+  font-size: 9px;
+  vertical-align: top;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  font-size: 12px;
+}
+
+.nav a {
+  color: #d1ced5;
+  transition: color .2s;
+}
+
+.nav a:hover { color: var(--lime); }
+
+.nav sup {
+  font: 9px var(--mono);
+  color: #777;
+  margin-left: 3px;
+}
+
+.nav-contact {
+  border: 1px solid var(--line);
+  padding: 12px 17px;
+  border-radius: 30px;
+}
+
+.nav-contact span {
+  color: var(--lime);
+  margin-left: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 780px;
+  height: 100vh;
+  max-height: 1000px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  padding: 110px 6vw 65px;
+  overflow: hidden;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font: 10px var(--mono);
+  letter-spacing: .13em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+}
+
+h1 {
+  font-size: clamp(76px, 11vw, 158px);
+  line-height: .82;
+  letter-spacing: -.095em;
+  margin: 45px 0 35px;
+  font-weight: 700;
+}
+
+.italic, h2 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.09em;
+  color: var(--purple);
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243,240,237,.85);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: end;
+  gap: 40px;
+}
+
+.hero-description {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #aaa7b1;
+  max-width: 280px;
+}
+
+.round-link {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transition: .3s;
+}
+
+.round-link:hover {
+  background: var(--lime);
+  color: #111;
+  transform: translateY(4px);
+}
+
+/* CSS 3D ARTWORK */
+
+.hero-art {
+  height: min(650px,75vh);
+  position: relative;
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+  transition: transform .2s ease-out;
+}
+
+.art-grid {
+  position: absolute;
+  inset: 8% 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(ellipse,black,transparent 70%);
+  transform: rotate(-17deg) scale(1.2);
+}
+
+.sphere {
+  width: min(28vw,330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: absolute;
+  background: radial-gradient(
+    circle at 30% 24%,
+    #fff 0,
+    #d8d2e8 5%,
+    #8c70d0 18%,
+    #3b285f 42%,
+    #171323 67%,
+    #09090e 74%
+  );
+  box-shadow:
+    inset -25px -35px 55px #05050a,
+    inset 15px 15px 35px rgba(255,255,255,.4),
+    0 35px 100px #7453d855;
+  transform: translate(-12%,4%) rotateX(15deg);
+  animation: float 7s ease-in-out infinite;
+}
+
+.torus {
+  position: absolute;
+  width: min(40vw,470px);
+  height: min(16vw,190px);
+  border: 26px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(#0b0b12,#0b0b12) padding-box,
+    linear-gradient(120deg,#f4f2ff,#7562a8 30%,#282333 55%,#e6e1f2 80%,#6b5b94) border-box;
+  transform: rotate(-29deg) rotateX(63deg) translate(3%,7%);
+  filter: drop-shadow(0 18px 22px #000);
+  animation: orbit 12s linear infinite;
+}
+
+.glass-cube {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  right: 9%;
+  top: 18%;
+  border: 1px solid rgba(255,255,255,.8);
+  background: linear-gradient(135deg,rgba(255,255,255,.24),rgba(157,133,222,.08));
+  backdrop-filter: blur(3px);
+  transform: rotate(32deg) skew(-8deg);
+  box-shadow: inset 0 0 35px #fff2,0 20px 70px #0008;
+  animation: cube 9s ease-in-out infinite;
+}
+
+.glass-cube:before,
+.glass-cube:after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #ffffff55;
+  transform: translate(12px,-12px);
+}
+
+.glass-cube:after {
+  transform: translate(-12px,12px);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #b6a4ed55;
+  border-radius: 50%;
+  width: 78%;
+  height: 33%;
+  transform: rotate(-35deg);
+}
+
+.orbit-two {
+  width: 90%;
+  height: 48%;
+  transform: rotate(54deg);
+  border-color: #d6ff7044;
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 7%;
+  left: 2%;
+  right: 2%;
+  display: flex;
+  justify-content: space-between;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+  color: #8f8a9b;
+}
+
+.art-cross {
+  position: absolute;
+  color: var(--lime);
+  font-size: 22px;
+}
+
+.cross-a { top: 13%; left: 15%; }
+.cross-b { bottom: 20%; right: 12%; }
+
+.hero-index {
+  position: absolute;
+  bottom: 28px;
+  left: 6vw;
+  right: 6vw;
+  display: flex;
+  justify-content: space-between;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+  color: #777480;
+}
+
+/* INTRO */
+
+.section-pad {
+  padding: 145px 10vw;
+}
+
+.intro {
+  border-top: 1px solid var(--line);
+}
+
+.intro-content {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 8vw;
+  align-items: end;
+}
+
+.intro h2,
+.section-heading h2 {
+  font-size: clamp(45px,7vw,92px);
+  line-height: 1.02;
+  letter-spacing: -.075em;
+  font-weight: 600;
+  margin: 45px 0 0;
+}
+
+.intro h2 span { color: #898591; }
+.intro h2 em { color: var(--lime); }
+
+.intro-note { padding-bottom: 9px; }
+
+.line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--lime);
+  margin-bottom: 23px;
+}
+
+.intro-note p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #aaa7b1;
+  margin-bottom: 27px;
+}
+
+.text-link {
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+  border-bottom: 1px solid #8f8b98;
+  padding-bottom: 8px;
+}
+
+/* PORTFOLIO */
+
+.work { background: #101018; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 65px;
+}
+
+.section-heading h2 { margin-top: 25px; }
+.section-heading h2 em { color: var(--purple); }
+
+.muted { color: #777480; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px 24px;
+}
+
+.project-large { grid-column: 1; }
+.project-wide { grid-column: 2; }
+
+.project-visual {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.visual-one {
+  background: radial-gradient(circle at 50% 45%,#34304a,#191724 55%,#12121a);
+}
+
+.visual-orb {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,#fff,#d3d1dc 8%,#8b83a3 22%,#343044 55%,#09090d 75%);
+  box-shadow: 0 35px 70px #0009,inset -20px -25px 30px #09090e;
+  transition: transform .7s;
+}
+
+.visual-type {
+  position: absolute;
+  font-size: 76px;
+  line-height: .75;
+  font-weight: 800;
+  letter-spacing: -.12em;
+  left: 8%;
+  top: 13%;
+  color: #ffffffdd;
+}
+
+.visual-tag {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+  color: #d4d0df;
+}
+
+.visual-two { background: #c7f36c; color: #171915; }
+
+.liquid-shape {
+  width: 210px;
+  height: 260px;
+  border-radius: 48% 52% 62% 38%/43% 40% 60% 57%;
+  background: radial-gradient(circle at 30% 25%,#faffd8,#7e9d39 24%,#39451e 66%,#202915);
+  filter: drop-shadow(25px 35px 20px #42551e66);
+  transform: rotate(32deg);
+  transition: .7s;
+}
+
+.vertical-type {
+  position: absolute;
+  right: 8%;
+  top: 10%;
+  writing-mode: vertical-rl;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -.1em;
+  color: #182015;
+}
+
+.visual-two .visual-tag { color: #222; }
+
+.visual-three { background: #292039; }
+
+.stack {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 35px;
+  background: linear-gradient(135deg,#e6d5ff,#7655a9 40%,#21172e 80%);
+  box-shadow: 0 30px 50px #08050d88;
+  transform: rotate(45deg) skew(-8deg);
+  transition: .7s;
+}
+
+.stack-a { translate: -28px -30px; }
+
+.stack-b {
+  translate: 15px 5px;
+  background: linear-gradient(135deg,#e9e4f3,#8d78b5 45%,#29203b);
+}
+
+.stack-c {
+  translate: 58px 40px;
+  background: linear-gradient(135deg,#b6a2db,#5b477e 45%,#1a1425);
+}
+
+.visual-four {
+  background: linear-gradient(130deg,#eea77e,#a25c78 50%,#403c65);
+}
+
+.sun-disc {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#ffe4bd,#d07b83 45%,#6e557f);
+  box-shadow: 0 25px 60px #47273b88;
+  transition: .7s;
+}
+
+.wide-word {
+  position: absolute;
+  font-size: clamp(48px,8vw,100px);
+  font-weight: 800;
+  letter-spacing: -.1em;
+  color: white;
+  mix-blend-mode: screen;
+}
+
+.wide-word span {
+  font: 14px var(--mono);
+  vertical-align: top;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding-top: 18px;
+}
+
+.project-meta h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+  letter-spacing: -.04em;
+}
+
+.project-meta p {
+  font-size: 11px;
+  color: #928e9a;
+}
+
+.project-number {
+  font: 10px var(--mono);
+  color: var(--lime);
+}
+
+.project:hover .visual-orb { transform: scale(1.1) rotate(15deg); }
+.project:hover .liquid-shape { transform: rotate(55deg) scale(1.08); }
+.project:hover .stack-a { translate: -40px -45px; }
+.project:hover .stack-c { translate: 70px 55px; }
+.project:hover .sun-disc { transform: scale(1.08); }
+
+/* SERVICES */
+
+.services {
+  background: #e9e7e1;
+  color: #15151a;
+}
+
+.services .eyebrow { color: #696771; }
+.services .section-heading h2 em { color: #7657b5; }
+
+.services-lead {
+  max-width: 230px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #686670;
+  margin-bottom: 8px;
+}
+
+.service-list {
+  margin-top: 75px;
+  border-top: 1px solid #c9c6c0;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr 30px;
+  align-items: center;
+  gap: 20px;
+  padding: 27px 0;
+  border-bottom: 1px solid #c9c6c0;
+  transition: padding .25s;
+}
+
+.service-row:hover {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.service-no {
+  font: 10px var(--mono);
+  color: #8c8990;
+}
+
+.service-row h3 {
+  font-size: clamp(20px,3vw,32px);
+  letter-spacing: -.06em;
+}
+
+.service-row p {
+  font-size: 12px;
+  color: #77747b;
+}
+
+.service-arrow {
+  font-size: 20px;
+  color: #7657b5;
+}
+
+/* ABOUT */
+
+.manifesto {
+  min-height: 620px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 50%,#27213b 0,#101019 48%);
+}
+
+.manifesto h2 {
+  font-size: clamp(60px,10vw,130px);
+  line-height: .9;
+  letter-spacing: -.09em;
+  margin: 70px 0 25px;
+}
+
+.manifesto h2 span {
+  font-family: Georgia,serif;
+  font-style: italic;
+  color: var(--purple);
+  font-weight: 400;
+}
+
+.manifesto-foot {
+  max-width: 270px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #a29eaa;
+}
+
+.manifesto-stamp {
+  position: absolute;
+  right: 13%;
+  top: 30%;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #d6ff7066;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 11px/1.5 var(--mono);
+  letter-spacing: .1em;
+  color: var(--lime);
+  transform: rotate(13deg);
+}
+
+.manifesto-stamp span { font-size: 25px; }
+
+/* CONTACT */
+
+.contact {
+  background: var(--lime);
+  color: #11120d;
+  padding-top: 130px;
+  padding-bottom: 100px;
+}
+
+.contact .eyebrow { color: #555b3d; }
+
+.contact h2 {
+  font-size: clamp(75px,13vw,170px);
+  line-height: .78;
+  letter-spacing: -.1em;
+  margin: 70px 0;
+}
+
+.contact h2 em { color: #6250a0; }
+
+.contact-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-top: 1px solid #a4bd55;
+  padding-top: 25px;
+}
+
+.email-link {
+  font-size: clamp(18px,3vw,28px);
+  letter-spacing: -.05em;
+  border-bottom: 1px solid #111;
+  padding-bottom: 7px;
+}
+
+.contact-bottom p {
+  max-width: 230px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #4e5637;
+}
+
+/* FOOTER */
+
+footer {
+  min-height: 100px;
+  padding: 25px 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+footer .mono,
+.back-top {
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+  color: #85818e;
+}
+
+.back-top { color: var(--lime); }
+
+/* ANIMATIONS */
+
+@keyframes float {
+  0%,100% {
+    transform: translate(-12%,4%) rotateX(15deg) translateY(0);
+  }
+  50% {
+    transform: translate(-12%,4%) rotateX(15deg) translateY(-20px);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(331deg) rotateX(63deg) translate(3%,7%);
+  }
+}
+
+@keyframes cube {
+  0%,100% {
+    transform: rotate(32deg) skew(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(42deg) skew(-8deg) translateY(-18px);
+  }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLET */
+
+@media(max-width:800px) {
+  .site-header {
+    height: 70px;
+    padding: 0 6vw;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    z-index: 3;
+  }
+
+  .menu-toggle span {
+    width: 23px;
+    height: 1px;
+    background: white;
+    transition: .25s;
+  }
+
+  .nav {
+    position: absolute;
+    top: 69px;
+    left: 0;
+    right: 0;
+    background: #11111a;
+    padding: 25px 6vw 30px;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav.open { display: flex; }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .hero {
+    min-height: 850px;
+    height: auto;
+    grid-template-columns: 1fr;
+    padding-top: 140px;
+    padding-bottom: 90px;
+  }
+
+  .hero-art {
+    height: 430px;
+    margin-top: -15px;
+    opacity: .9;
+  }
+
+  .sphere { width: 240px; }
+
+  .torus {
+    width: 330px;
+    height: 125px;
+    border-width: 19px;
+  }
+
+  .glass-cube {
+    width: 85px;
+    height: 85px;
+  }
+
+  .hero-index { bottom: 22px; }
+
+  .section-pad { padding: 100px 7vw; }
+
+  .intro-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .intro-note {
+    max-width: 300px;
+    margin-left: auto;
+  }
+
+  .section-heading {
+    align-items: start;
+    gap: 25px;
+    flex-direction: column;
+  }
+
+  .project-grid { gap: 40px 16px; }
+  .project-visual { height: 300px; }
+  .visual-orb { width: 170px; height: 170px; }
+  .liquid-shape { width: 160px; height: 210px; }
+  .stack { width: 155px; height: 155px; }
+  .sun-disc { width: 210px; height: 210px; }
+
+  .service-row {
+    grid-template-columns: 35px 1fr 25px;
+  }
+
+  .service-row p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .service-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .manifesto-stamp {
+    right: 8%;
+    top: 18%;
+    width: 100px;
+    height: 100px;
+    font-size: 9px;
+  }
+
+  .contact-bottom {
+    gap: 30px;
+    align-items: start;
+    flex-direction: column;
+  }
+
+  footer { gap: 20px; flex-wrap: wrap; }
+  footer .mono:nth-child(2) { display: none; }
+}
+
+/* MOBILE */
+
+@media(max-width:520px) {
+  .hero { min-height: 790px; }
+
+  .hero h1 {
+    font-size: clamp(75px,18vw,105px);
+  }
+
+  .hero-art {
+    height: 330px;
+    margin-top: 0;
+  }
+
+  .sphere { width: 190px; }
+
+  .torus {
+    width: 270px;
+    height: 105px;
+    border-width: 16px;
+  }
+
+  .glass-cube {
+    right: 4%;
+    top: 12%;
+    width: 65px;
+    height: 65px;
+  }
+
+  .project-grid { grid-template-columns: 1fr; }
+
+  .project-large,
+  .project-wide { grid-column: auto; }
+
+  .project-visual { height: 330px; }
+
+  .intro h2 { font-size: 50px; }
+
+  .service-row { gap: 10px; }
+  .service-row h3 { font-size: 21px; }
+
+  .manifesto { min-height: 570px; }
+
+  .manifesto h2 {
+    font-size: 68px;
+    margin-top: 100px;
+  }
+
+  .manifesto-stamp {
+    top: 12%;
+    right: 8%;
+  }
+
+  footer { font-size: 9px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+
+<header class="site-header">
+
+  <a class="brand" href="#home">
+    <span class="brand-mark">K</span>
+    <span>KHALID<span class="reg">®</span></span>
+  </a>
+
+  <button class="menu-toggle"
+    aria-label="Open menu"
+    aria-expanded="false">
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="nav">
+    <a href="#work">Work <sup>01</sup></a>
+    <a href="#services">Services <sup>02</sup></a>
+    <a href="#about">Studio <sup>03</sup></a>
+    <a class="nav-contact" href="#contact">
+      Let's talk <span>↗</span>
+    </a>
+  </nav>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-copy">
+
+    <p class="eyebrow">
+      <span class="status-dot"></span>
+      INDEPENDENT DIGITAL DESIGN STUDIO · 2026
+    </p>
+
+    <h1>
+      We make<br>
+      ideas <span class="italic">feel</span><br>
+      <span class="outline">real.</span>
+    </h1>
+
+    <div class="hero-bottom">
+
+      <p class="hero-description">
+        A creative studio shaping bold identities,
+        immersive digital experiences and impossible-looking things.
+      </p>
+
+      <a class="round-link" href="#work">↓</a>
+
+    </div>
+
+  </div>
+
+  <div class="hero-art">
+
+    <div class="art-grid"></div>
+
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="sphere"></div>
+    <div class="torus"></div>
+
+    <div class="glass-cube"></div>
+
+    <div class="art-caption">
+      <span>FIG. 001</span>
+      <span>FORM IN MOTION</span>
+    </div>
+
+    <div class="art-cross cross-a">+</div>
+    <div class="art-cross cross-b">+</div>
+
+  </div>
+
+  <div class="hero-index">
+    <span>SCROLL TO EXPLORE</span>
+    <span>01 — 04</span>
+  </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro section-pad">
+
+  <p class="eyebrow">[ OUR POINT OF VIEW ]</p>
+
+  <div class="intro-content">
+
+    <h2>
+      Good design gets<br>
+      noticed. <span>Great design</span><br>
+      gets <em>remembered.</em>
+    </h2>
+
+    <div class="intro-note">
+      <span class="line"></span>
+
+      <p>
+        We combine strategy, sharp visual thinking
+        and playful experimentation to create work with a pulse.
+      </p>
+
+      <a href="#about" class="text-link">
+        MEET THE STUDIO ↗
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="work section-pad" id="work">
+
+  <div class="section-heading">
+
+    <div>
+      <p class="eyebrow">[ SELECTED PROJECTS ]</p>
+      <h2>Made to <em>matter.</em></h2>
+    </div>
+
+    <span class="muted" style="font:10px var(--mono)">
+      2024 — 2026 / 04 CASES
+    </span>
+
+  </div>
+
+  <div class="project-grid">
+
+    <a class="project project-large" href="#contact">
+
+      <div class="project-visual visual-one">
+
+        <div class="visual-orb"></div>
+
+        <div class="visual-type">
+          NØ<br>VA
+        </div>
+
+        <span class="visual-tag">
+          IDENTITY / DIGITAL
+        </span>
+
+      </div>
+
+      <div class="project-meta">
+
+        <div>
+          <h3>Nova Objects</h3>
+          <p>Building a new visual language for everyday objects.</p>
+        </div>
+
+        <span class="project-number">01 ↗</span>
+
+      </div>
+
+    </a>
+
+    <a class="project" href="#contact">
+
+      <div class="project-visual visual-two">
+
+        <div class="liquid-shape"></div>
+
+        <div class="vertical-type">SOMA</div>
+
+        <span class="visual-tag">ART DIRECTION</span>
+
+      </div>
+
+      <div class="project-meta">
+
+        <div>
+          <h3>Soma / Rituals</h3>
+          <p>A softer kind of energy.</p>
+        </div>
+
+        <span class="project-number">02 ↗</span>
+
+      </div>
+
+    </a>
+
+    <a class="project" href="#contact">
+
+      <div class="project-visual visual-three">
+
+        <div class="stack stack-a"></div>
+        <div class="stack stack-b"></div>
+        <div class="stack stack-c"></div>
+
+        <span class="visual-tag">3D / CAMPAIGN</span>
+
+      </div>
+
+      <div class="project-meta">
+
+        <div>
+          <h3>Future Matter</h3>
+          <p>Making tomorrow tangible.</p>
+        </div>
+
+        <span class="project-number">03 ↗</span>
+
+      </div>
+
+    </a>
+
+    <a class="project project-wide" href="#contact">
+
+      <div class="project-visual visual-four">
+
+        <div class="sun-disc"></div>
+
+        <div class="wide-word">
+          AETHER<span>™</span>
+        </div>
+
+        <span class="visual-tag">
+          STRATEGY / WEB EXPERIENCE
+        </span>
+
+      </div>
+
+      <div class="project-meta">
+
+        <div>
+          <h3>Aether Spaces</h3>
+          <p>Digital architecture for a world in motion.</p>
+        </div>
+
+        <span class="project-number">04 ↗</span>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services section-pad" id="services">
+
+  <div class="section-heading">
+
+    <div>
+      <p class="eyebrow">[ WHAT WE DO ]</p>
+      <h2>Small team.<br><em>Big picture.</em></h2>
+    </div>
+
+    <p class="services-lead">
+      From the first strategic question to the final pixel,
+      we make every detail count.
+    </p>
+
+  </div>
+
+  <div class="service-list">
+
+    <div class="service-row">
+      <span class="service-no">01</span>
+      <h3>Brand identity</h3>
+      <p>Positioning, visual systems, art direction, brand worlds.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-row">
+      <span class="service-no">02</span>
+      <h3>Digital experiences</h3>
+      <p>Websites, interactive design, product interfaces, motion.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-row">
+      <span class="service-no">03</span>
+      <h3>3D & visual design</h3>
+      <p>3D concepts, CGI direction, campaign imagery, experiments.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-row">
+      <span class="service-no">04</span>
+      <h3>Creative direction</h3>
+      <p>Campaign concepts, storytelling, creative partnerships.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="manifesto section-pad" id="about">
+
+  <p class="eyebrow">[ THE KHALID METHOD ]</p>
+
+  <h2>
+    Curiosity is our<br>
+    creative <span>engine.</span>
+  </h2>
+
+  <p class="manifesto-foot">
+    We stay curious, work collaboratively and believe
+    the best ideas happen when craft meets courage.
+  </p>
+
+  <div class="manifesto-stamp">
+    STAY<br>
+    CURIOUS
+    <span>✳</span>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact section-pad" id="contact">
+
+  <p class="eyebrow">[ HAVE A GOOD ONE IN MIND? ]</p>
+
+  <h2>
+    Let's make<br>
+    <em>something</em><br>
+    matter.
+  </h2>
+
+  <div class="contact-bottom">
+
+    <a class="email-link" href="khalid:khaalid@gmail.com">
+      khaalid@gmail.com ↗
+    </a>
+
+    <p>
+      Have a project, a question or just want to say hello?
+      Our inbox is open.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <a class="brand" href="#home">
+    <span class="brand-mark">K</span>
+    <span>KHALID<span class="reg">®</span></span>
+  </a>
+
+  <span class="mono">INDEPENDENT BY DESIGN.</span>
+
+  <span class="mono">© 2026 KHALID STUDIO</span>
+
+  <a href="#home" class="back-top">
+    BACK TO TOP ↑
+  </a>
+
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+
+menuButton.addEventListener('click', () => {
+
+  const open =
+    menuButton.getAttribute('aria-expanded') !== 'true';
+
+  menuButton.setAttribute('aria-expanded', String(open));
+
+  nav.classList.toggle('open', open);
+
+});
+
+// CLOSE MENU AFTER CLICK
+
+nav.querySelectorAll('a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    nav.classList.remove('open');
+
+    menuButton.setAttribute('aria-expanded', 'false');
+
+  });
+
+});
+
+// 3D MOUSE INTERACTION
+
+const art = document.querySelector('.hero-art');
+
+const reduceMotion =
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (
+  art &&
+  !reduceMotion &&
+  window.matchMedia('(pointer:fine)').matches
+) {
+
+  art.addEventListener('pointermove', event => {
+
+    const rect = art.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+
+    art.style.transform =
+      `rotateY(${x * 5}deg) rotateX(${-y * 4}deg)`;
+
+  });
+
+  art.addEventListener('pointerleave', () => {
+
+    art.style.transform = '';
+
+  });
+
+}
+
+// SCROLL REVEAL ANIMATION
+
+if (
+  'IntersectionObserver' in window &&
+  !reduceMotion
+) {
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('is-visible');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: .12
+  });
+
+  document.querySelectorAll(
+    '.project, .service-row, .intro-content'
+  ).forEach(element => {
+
+    element.classList.add('reveal');
+
+    observer.observe(element);
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
+
